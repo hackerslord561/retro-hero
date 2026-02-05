@@ -1,0 +1,17 @@
+<div class="product-card">
+    <div class="product-card-image-wrapper">
+        <a href="{{ product.url }}">
+            <img src="{{ product.featured_image | img_url: '500x500', crop: 'center' }}" alt="{{ product.title }}" class="product-img">
+        </a>
+        {% if product.available == false %}
+            <span class="sold-out-stamp">OUT OF STOCK</span>
+        {% endif %}
+    </div>
+
+    <div class="product-info">
+        <h3 class="product-title">
+            <a href="{{ product.url }}">{{ product.title | uppercase }}</a>
+        </h3>
+        <p class="product-price">{{ product.price | money }}</p>
+    </div>
+</div>

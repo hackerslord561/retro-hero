@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Theme Software",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Retro Print Shop Colors"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Primary Accent (Magenta)",
+        "default": "#ec008c"
+      },
+      {
+        "type": "image_picker",
+        "id": "paper_texture",
+        "label": "Global Background Texture"
+      }
+    ]
+  }
+]

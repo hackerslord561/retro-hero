@@ -1,0 +1,15 @@
+{
+  "current": {
+    "sections": {
+      "header": {
+        "settings": {}
+      },
+      "footer": {
+        "settings": {}
+      }
+    },
+    "settings": {
+      "color_accent": "#ec008c"
+    }
+  }
+}

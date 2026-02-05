@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "banner": {
+      "type": "retro-hero",
+      "settings": {
+        "title": "COLLECTION: {{ collection.title }}",
+        "subtitle": "Browse our full catalog of prints."
+      }
+    },
+    "product-grid": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "",
+        "product_limit": 12
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "product-grid"
+  ]
+}

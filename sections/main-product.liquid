@@ -1,0 +1,56 @@
+<section class="main-product-container">
+    <div class="product-flex-row">
+        <div class="product-media-block">
+            {% for image in product.images %}
+                <div class="product-image-frame">
+                    <img src="{{ image.src | img_url: '1000x' }}" alt="{{ image.alt | escape }}" class="halftone-image">
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="product-info-block">
+            <div class="sticky-info">
+                <span class="product-vendor">{{ product.vendor | uppercase }}</span>
+                <h1 class="product-main-title">{{ product.title }}</h1>
+                <div class="product-main-price">{{ product.selected_or_first_available_variant.price | money }}</div>
+
+                {% form 'product', product %}
+                    <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
+                    {% if product.variants.size > 1 %}
+                        <div class="product-variants">
+                            <label for="OptionSelector">SELECT SPECIFICATIONS:</label>
+                            <select name="id" id="OptionSelector" class="retro-select">
+                                {% for variant in product.variants %}
+                                    <option value="{{ variant.id }}" {% if variant == product.selected_or_first_available_variant %}selected{% endif %}>
+                                        {{ variant.title }} - {{ variant.price | money }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    {% endif %}
+
+                    <div class="quantity-selector">
+                        <label for="Quantity">COPIES:</label>
+                        <input type="number" id="Quantity" name="quantity" value="1" min="1" class="retro-input">
+                    </div>
+
+                    <button type="submit" name="add" class="add-to-cart-btn {% if product.available == false %}disabled{% endif %}" {% if product.available == false %}disabled{% endif %}>
+                        {% if product.available %} PUSH TO PRESS (ADD TO CART) {% else %} SOLD OUT {% endif %}
+                    </button>
+                {% endform %}
+
+                <div class="product-description-retro">
+                    {{ product.description }}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main Product Page",
+  "settings": []
+}
+{% endschema %}

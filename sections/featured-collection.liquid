@@ -1,0 +1,44 @@
+<section class="featured-collection section-{{ section.id }}">
+    <div class="container">
+        {% if section.settings.title != blank %}
+            <h2 class="section-title retro-border-bottom">{{ section.settings.title | uppercase }}</h2>
+        {% endif %}
+
+        <div class="grid-layout">
+            {% assign collection = collections[section.settings.collection] %}
+            {% for product in collection.products limit: section.settings.product_limit %}
+                <div class="grid-item">
+                    {% render 'product-card', product: product %}
+                </div>
+            {% else %}
+                {% for i in (1..section.settings.product_limit) %}
+                    <div class="grid-item">
+                        <div class="product-card-placeholder">
+                            <div class="placeholder-img cmyk-cyan"></div>
+                            <p>EXAMPLE PRODUCT {{ i }}</p>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% endfor %}
+        </div>
+
+        {% if section.settings.show_view_all %}
+            <div class="view-all-wrapper">
+                <a href="{{ collection.url }}" class="retro-link-bold">VIEW ALL PRINTS →</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Collection",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "LATEST PRESS RUNS" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "product_limit", "min": 2, "max": 12, "step": 1, "default": 4, "label": "Products to show" },
+    { "type": "checkbox", "id": "show_view_all", "label": "Show 'View All' button", "default": true }
+  ],
+  "presets": [{ "name": "Featured Collection" }]
+}
+{% endschema %}

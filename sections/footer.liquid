@@ -1,0 +1,30 @@
+<footer class="retro-footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4 class="footer-heading">THE SHOP</h4>
+            <ul class="footer-links">
+                {% for link in linklists.footer.links %}
+                    <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="footer-col footer-newsletter">
+            <h4 class="footer-heading">JOIN THE MAILING LIST</h4>
+            <p>Receive updates on new press runs and ink colors.</p>
+            {% form 'customer' %}
+                <input type="email" name="contact[email]" placeholder="EMAIL ADDRESS" class="retro-input-small">
+                <button type="submit" class="retro-btn-small">SUBSCRIBE</button>
+            {% endform %}
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; {{ 'now' | date: "%Y" }} {{ shop.name | uppercase }} - MANUFACTURED IN {{ shop.address.city | uppercase }}</p>
+    </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Retro Footer",
+  "settings": []
+}
+{% endschema %}

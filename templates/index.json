@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "hero": {
+      "type": "retro-hero",
+      "settings": {
+        "title": "DAILY PRESS RUNS",
+        "subtitle": "Fresh ink on heavy stock. Shipped worldwide."
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "EDITOR'S PICKS",
+        "collection": "frontpage",
+        "product_limit": 4
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "featured_collection"
+  ]
+}
