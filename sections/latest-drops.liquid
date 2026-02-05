@@ -1,0 +1,35 @@
+<section style="max-width: 1280px; margin: 0 auto; padding: 80px 24px;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px;">
+        <div>
+            <h2 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 8px;">Latest Drops</h2>
+            <div style="height: 4px; width: 80px; background-color: var(--retro-terracotta);"></div>
+        </div>
+        <p style="color: var(--retro-denim); font-weight: 500; font-size: 0.875rem;">
+            Showing {{ collections[section.settings.collection].products_count }} results
+        </p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(1, 1fr); gap: 32px;"
+         class="md-grid-3"> {% assign collection = collections[section.settings.collection] %}
+        {% for product in collection.products limit: section.settings.limit %}
+            {% render 'product-card', product: product %}
+        {% endfor %}
+    </div>
+</section>
+
+<style>
+    @media (min-width: 768px) {
+        .md-grid-3 { grid-template-columns: repeat(3, 1fr) !important; }
+    }
+</style>
+
+{% schema %}
+{
+  "name": "Latest Drops",
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "limit", "min": 3, "max": 12, "step": 3, "default": 6, "label": "Limit" }
+  ],
+  "presets": [{ "name": "Latest Drops" }]
+}
+{% endschema %}

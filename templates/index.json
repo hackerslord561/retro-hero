@@ -1,23 +1,25 @@
 {
   "sections": {
     "hero": {
-      "type": "retro-hero",
+      "type": "hero",
       "settings": {
-        "title": "DAILY PRESS RUNS",
-        "subtitle": "Fresh ink on heavy stock. Shipped worldwide."
+        "title_line1": "TIMELESS",
+        "title_line2": "THREADS"
       }
     },
-    "featured_collection": {
-      "type": "featured-collection",
+    "carousel": {
+      "type": "category-carousel"
+    },
+    "latest_drops": {
+      "type": "latest-drops",
       "settings": {
-        "title": "EDITOR'S PICKS",
-        "collection": "frontpage",
-        "product_limit": 4
+        "limit": 6
       }
     }
   },
   "order": [
     "hero",
-    "featured_collection"
+    "carousel",
+    "latest_drops"
   ]
 }

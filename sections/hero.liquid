@@ -1,0 +1,37 @@
+<section class="hero-retro">
+    <div class="hero-abstract-mustard"></div>
+    <div class="hero-abstract-terracotta"></div>
+
+    <div style="position: relative; z-index: 10; padding: 0 16px;">
+    <span style="display: inline-block; padding: 4px 12px; border: 1px solid var(--retro-mustard); color: var(--retro-mustard); font-size: 0.75rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.2em;">
+      {{ section.settings.subheading }}
+    </span>
+
+        <h1 class="hero-title">
+            {{ section.settings.title_line1 }} <br>
+            <span class="text-gradient">{{ section.settings.title_line2 }}</span>
+        </h1>
+
+        <p style="color: #9ca3af; max-width: 28rem; margin: 0 auto; font-size: 0.875rem; line-height: 1.625;">
+            {{ section.settings.description }}
+        </p>
+
+        <a href="{{ section.settings.link }}" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; color: var(--retro-cream); font-weight: bold; border-bottom: 2px solid var(--retro-mustard); text-decoration: none; padding-bottom: 4px;">
+            SHOP NOW <span>↓</span>
+        </a>
+    </div>
+</section>
+
+{% schema %}
+{
+  "name": "Retro Hero",
+  "settings": [
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "New Collection 2026" },
+    { "type": "text", "id": "title_line1", "label": "Title Line 1", "default": "TIMELESS" },
+    { "type": "text", "id": "title_line2", "label": "Title Line 2", "default": "THREADS" },
+    { "type": "textarea", "id": "description", "label": "Description", "default": "Curated vintage clothing from the heart of Kumasi." },
+    { "type": "url", "id": "link", "label": "Link" }
+  ],
+  "presets": [{ "name": "Retro Hero" }]
+}
+{% endschema %}

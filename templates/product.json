@@ -1,19 +1,6 @@
 {
   "sections": {
-    "main": {
-      "type": "main-product",
-      "settings": {}
-    },
-    "recommendations": {
-      "type": "featured-collection",
-      "settings": {
-        "title": "YOU MAY ALSO LIKE",
-        "product_limit": 4
-      }
-    }
+    "main": { "type": "main-product" }
   },
-  "order": [
-    "main",
-    "recommendations"
-  ]
+  "order": ["main"]
 }

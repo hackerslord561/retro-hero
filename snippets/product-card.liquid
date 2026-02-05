@@ -1,17 +1,22 @@
-<div class="product-card">
-    <div class="product-card-image-wrapper">
-        <a href="{{ product.url }}">
-            <img src="{{ product.featured_image | img_url: '500x500', crop: 'center' }}" alt="{{ product.title }}" class="product-img">
-        </a>
-        {% if product.available == false %}
-            <span class="sold-out-stamp">OUT OF STOCK</span>
-        {% endif %}
-    </div>
+<div class="product-card-group">
+    <a href="{{ product.url }}" style="text-decoration: none; display: block;">
+        <div class="image-container" style="position: relative; aspect-ratio: 3/4; background-color: #9ca3af; border: 2px solid var(--retro-denim); overflow: hidden;">
+            <img src="{{ product.featured_image | img_url: '600x800', crop: 'center' }}" alt="{{ product.title }}" class="product-img" style="width: 100%; height: 100%; object-fit: cover;">
+            <div class="badge-new" style="position: absolute; top: 12px; left: 12px; background: var(--retro-mustard); color: var(--retro-ink); font-size: 10px; font-weight: bold; padding: 4px 8px; border: 1px solid var(--retro-ink); z-index: 10;">NEW</div>
+        </div>
 
-    <div class="product-info">
-        <h3 class="product-title">
-            <a href="{{ product.url }}">{{ product.title | uppercase }}</a>
-        </h3>
-        <p class="product-price">{{ product.price | money }}</p>
-    </div>
+        <div style="margin-top: 16px; display: flex; justify-content: space-between; align-items: start;">
+            <div>
+                <h3 style="font-size: 1.125rem; font-weight: 700; color: var(--retro-ink); margin: 0;">{{ product.title }}</h3>
+                <p style="color: var(--retro-denim); font-weight: 500; font-size: 0.875rem; margin-top: 4px;">{{ product.price | money }}</p>
+            </div>
+        </div>
+    </a>
+
+    <form action="/cart/add" method="post" enctype="multipart/form-data" class="add-to-cart-form">
+        <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+        <button type="submit" class="btn-primary" style="width: 100%; background: var(--retro-ink); color: var(--retro-cream); border: none; padding: 12px; font-weight: 800; font-size: 0.75rem; letter-spacing: 0.1em; margin-top: 16px; cursor: pointer; transition: all 0.2s ease;">
+            ADD TO CART
+        </button>
+    </form>
 </div>

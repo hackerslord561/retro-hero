@@ -1,56 +1,157 @@
-<section class="main-product-container">
-    <div class="product-flex-row">
-        <div class="product-media-block">
+<section class="product-page-container">
+    <div class="product-grid-split">
+
+        <div class="product-gallery">
             {% for image in product.images %}
-                <div class="product-image-frame">
-                    <img src="{{ image.src | img_url: '1000x' }}" alt="{{ image.alt | escape }}" class="halftone-image">
+                <div class="gallery-frame">
+                    <img src="{{ image | img_url: '1200x' }}" alt="{{ image.alt | escape }}" loading="lazy">
                 </div>
             {% endfor %}
         </div>
 
-        <div class="product-info-block">
-            <div class="sticky-info">
-                <span class="product-vendor">{{ product.vendor | uppercase }}</span>
-                <h1 class="product-main-title">{{ product.title }}</h1>
-                <div class="product-main-price">{{ product.selected_or_first_available_variant.price | money }}</div>
+        <div class="product-details-sticky">
+            <div class="product-meta">
+                <span class="product-badge">{{ 'Collection 2026' | uppercase }}</span>
+                <h1 class="product-title-large">{{ product.title }}</h1>
+                <div class="product-price-tag">{{ product.price | money }}</div>
+            </div>
 
-                {% form 'product', product %}
-                    <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+            <div class="product-description-content">
+                {{ product.description }}
+            </div>
 
-                    {% if product.variants.size > 1 %}
-                        <div class="product-variants">
-                            <label for="OptionSelector">SELECT SPECIFICATIONS:</label>
-                            <select name="id" id="OptionSelector" class="retro-select">
-                                {% for variant in product.variants %}
-                                    <option value="{{ variant.id }}" {% if variant == product.selected_or_first_available_variant %}selected{% endif %}>
-                                        {{ variant.title }} - {{ variant.price | money }}
-                                    </option>
-                                {% endfor %}
-                            </select>
-                        </div>
-                    {% endif %}
-
-                    <div class="quantity-selector">
-                        <label for="Quantity">COPIES:</label>
-                        <input type="number" id="Quantity" name="quantity" value="1" min="1" class="retro-input">
+            {% form 'product', product, class: 'main-product-form' %}
+                {% if product.variants.size > 1 %}
+                    <div class="variant-selector-wrap">
+                        <label for="product-select-{{ section.id }}">SELECT SIZE / OPTION</label>
+                        <select name="id" id="product-select-{{ section.id }}" class="retro-select-field">
+                            {% for variant in product.variants %}
+                                <option value="{{ variant.id }}" {% if variant == product.selected_or_first_available_variant %}selected{% endif %}>
+                                    {{ variant.title }} - {{ variant.price | money }}
+                                </option>
+                            {% endfor %}
+                        </select>
                     </div>
+                {% else %}
+                    <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+                {% endif %}
 
-                    <button type="submit" name="add" class="add-to-cart-btn {% if product.available == false %}disabled{% endif %}" {% if product.available == false %}disabled{% endif %}>
-                        {% if product.available %} PUSH TO PRESS (ADD TO CART) {% else %} SOLD OUT {% endif %}
-                    </button>
-                {% endform %}
-
-                <div class="product-description-retro">
-                    {{ product.description }}
+                <div class="quantity-input-wrap">
+                    <label for="Quantity-{{ section.id }}">QUANTITY</label>
+                    <input type="number" id="Quantity-{{ section.id }}" name="quantity" value="1" min="1" class="retro-quantity">
                 </div>
+
+                <button type="submit" name="add" class="btn-primary-large {% unless product.available %}disabled{% endunless %}" {% unless product.available %}disabled{% endunless %}>
+                    {% if product.available %}
+                        ADD TO PRESS
+                    {% else %}
+                        SOLD OUT
+                    {% endif %}
+                </button>
+            {% endform %}
+
+            <div class="product-extra-info">
+                <p>📍 Shipped from Kumasi, Ashanti Region</p>
+                <p>♻️ Sustainable Vintage Selection</p>
             </div>
         </div>
     </div>
 </section>
 
-{% schema %}
-{
-  "name": "Main Product Page",
-  "settings": []
-}
-{% endschema %}
+<style>
+    .product-page-container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 60px 24px;
+        background-color: var(--retro-cream);
+    }
+
+    .product-grid-split {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+
+    @media (min-width: 1024px) {
+        .product-grid-split { grid-template-columns: 1.2fr 0.8fr; }
+    }
+
+    .gallery-frame {
+        margin-bottom: 20px;
+        border: 2px solid var(--retro-denim);
+        background-color: #9ca3af;
+    }
+
+    .gallery-frame img {
+        width: 100%;
+        display: block;
+    }
+
+    .product-details-sticky {
+        position: sticky;
+        top: 120px;
+        height: fit-content;
+    }
+
+    .product-badge {
+        color: var(--retro-terracotta);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.2em;
+    }
+
+    .product-title-large {
+        font-size: 3rem;
+        font-weight: 800;
+        margin: 10px 0;
+        line-height: 1;
+    }
+
+    .product-price-tag {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--retro-denim);
+        margin-bottom: 30px;
+    }
+
+    .product-description-content {
+        font-size: 0.875rem;
+        line-height: 1.8;
+        color: var(--retro-ink);
+        margin-bottom: 40px;
+    }
+
+    .retro-select-field, .retro-quantity {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid var(--retro-cream-dark);
+        background: white;
+        font-family: var(--retro-font);
+        margin-top: 8px;
+        margin-bottom: 20px;
+    }
+
+    .btn-primary-large {
+        width: 100%;
+        background: var(--retro-ink);
+        color: var(--retro-cream);
+        padding: 20px;
+        border: none;
+        font-weight: 800;
+        font-size: 1rem;
+        letter-spacing: 0.1em;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+
+    .btn-primary-large:hover { background: var(--retro-denim); }
+    .btn-primary-large.disabled { background: #9ca3af; cursor: not-allowed; }
+
+    .product-extra-info {
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 1px dashed var(--retro-cream-dark);
+        font-size: 12px;
+        color: #6b7280;
+    }
+</style>
